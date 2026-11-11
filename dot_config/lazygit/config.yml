@@ -24,7 +24,9 @@ os:
   # Command for editing a file. Should contain "{{filename}}".
   edit: "nvim {{filename}}"
   editAtLine: "nvim {{filename}} -c {{line}}"
+  editInTerminal: true
   open: "nvim {{filename}}"
   copyToClipboardCmd: printf "%s" {{text}} | ccopy
   readFromClipboardCmd: cpaste
 notARepository: quit
+promptToReturnFromSubprocess: false
