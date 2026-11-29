@@ -1,0 +1,34 @@
+#!/bin/zsh
+# tmux-fingers for Rex: pick a URL, path, hash, IP or UUID from a pane's recent output.
+#   enter   copy to the clipboard
+#   tab     paste into the pane
+#   ctrl-o  open with `open`
+export PATH="$HOME/.fzf/bin:/opt/homebrew/bin:$PATH"
+rex="$REX_BIN_DIR/rex"
+block=$1
+
+patterns=(
+  '(https?|ftp|file|ssh|git)://[^][:space:]<>"'\''`(){}]+'
+  '[[:alnum:]._-]+@[[:alnum:].-]+:[[:alnum:]._/-]+(\.git)?'
+  '(~|\.{1,2})?/[[:alnum:]._/@+%-]+(:[0-9]+){0,2}'
+  '[[:alnum:]_.%-]+/[[:alnum:]_./%-]*\.[[:alnum:]]+(:[0-9]+){0,2}'
+  '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}'
+  '\b[0-9a-f]{7,40}\b'
+  '\b[0-9]{1,3}(\.[0-9]{1,3}){3}(:[0-9]+)?\b'
+)
+
+# Newest output first, each match once.
+matches=$("$rex" capture -b "$block" --unwrap --trim | tail -n 500 \
+  | grep -oE "${(j:|:)patterns}" | tail -r | awk '!seen[$0]++')
+[[ -z $matches ]] && { print "Nothing to pluck."; sleep 1; exit 0 }
+
+out=$(print -r -- "$matches" | fzf --reverse --no-sort --prompt "pluck> " \
+  --expect tab,ctrl-o --header "enter copy · tab paste · ctrl-o open") || exit 0
+key=${out%%$'\n'*}
+choice=${out#*$'\n'}
+
+case $key in
+  tab)    "$rex" send -b "$block" "$choice" ;;
+  ctrl-o) open "${choice/#\~/$HOME}" ;;
+  *)      print -rn -- "$choice" | pbcopy ;;
+esac

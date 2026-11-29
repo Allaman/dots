@@ -1,0 +1,67 @@
+#!/bin/zsh
+# sesh for Rex: pick a running session or a zoxide directory, then switch to it.
+# A directory opens the session named after it, creating it there if needed.
+export PATH="$HOME/.fzf/bin:/opt/homebrew/bin:$PATH"
+export _ZO_DATA_DIR="${_ZO_DATA_DIR:-$HOME/data/.zoxide}"
+rex="$REX_BIN_DIR/rex"
+# Rex only sets REX_BLOCK now. Exported, so the --list and --kill runs from fzf reuse it.
+export REX_SESH_CURRENT=${REX_SESH_CURRENT:-$("$rex" session inspect "$REX_BLOCK" --json | jq -r .session_id)}
+
+session_id() {
+  "$rex" ls --json | jq -r --arg l "$1" 'first(.sessions[] | select(.label == $l) | .session_id) // empty'
+}
+
+case $1 in
+  # Each line is the value, a tab, then what fzf shows: sessions in green,
+  # directories as ~/parent/ dimmed with the folder name in blue.
+  --list)
+    "$rex" ls --json | jq -r '.sessions[].label' \
+      | awk -v cur="$("$rex" ls --json | jq -r --arg id "$REX_SESH_CURRENT" 'first(.sessions[] | select(.session_id == $id) | .label) // empty')" \
+          '{ printf "%s\t\033[32m●\033[0m \033[1m%s\033[0m%s\n", $0, $0, ($0 == cur ? " \033[2m(current)\033[0m" : "") }'
+    zoxide query -l | awk -v home="$HOME" '{
+      path = $0; shown = path
+      if (index(shown, home) == 1) shown = "~" substr(shown, length(home) + 1)
+      parent = shown; sub(/[^\/]*$/, "", parent); name = substr(shown, length(parent) + 1)
+      printf "%s\t\033[34m▸\033[0m \033[90m%s\033[0;34m%s\033[0m\n", path, parent, name
+    }'
+    exit ;;
+  # The list for a query, best match first, with all sessions above directories.
+  # fzf's own sort can't group, so it runs with --no-sort and reloads this.
+  # --filter drops the colors, so its matches are looked up in the list again.
+  --rank)
+    list=$("$0" --list)
+    awk -F'\t' 'NR == FNR { line[$1] = $0; next }
+      $1 ~ /^\// { dirs[++n] = line[$1]; next }
+      { print line[$1] }
+      END { for (i = 1; i <= n; i++) print dirs[i] }' \
+      <(print -r -- "$list") <(print -r -- "$list" | fzf --filter="$2" --ansi --delimiter '\t' --with-nth 2)
+    exit ;;
+  # ctrl-d in the picker: kill a session other than the one this runs in.
+  --kill)
+    id=$(session_id "$2")
+    [[ -n $id && $id != "$REX_SESH_CURRENT" ]] && "$rex" kill "$id" >/dev/null
+    exit ;;
+esac
+
+choice=$("$0" --list | fzf --ansi --reverse --no-sort --delimiter '\t' --with-nth 2 --accept-nth 1 \
+  --prompt "  " --pointer "▌" --marker "▌" --gutter " " --info inline-right --no-scrollbar \
+  --header "enter switch · ctrl-d kill session" \
+  --color "bg+:#292e42,fg+:#c0caf5,hl:#ff9e64,hl+:#ff9e64,prompt:#bb9af7,pointer:#bb9af7" \
+  --color "info:#565f89,header:#565f89,separator:#3b4261,gutter:-1,query:#c0caf5" \
+  --bind "change:reload-sync(${(q)0} --rank {q})" \
+  --bind "ctrl-d:execute-silent(${(q)0} --kill {1})+reload-sync(${(q)0} --rank {q})") || exit 0
+
+if [[ $choice == /* ]]; then
+  label=${${choice:t}//./_}
+  label=${label:-$choice}
+else
+  label=$choice
+fi
+
+id=$(session_id "$label")
+[[ -z $id ]] && id=$("$rex" new "$label" --cwd "$choice" --json | jq -r .session_id)
+
+if [[ $id != "$REX_SESH_CURRENT" ]]; then
+  mkdir -p ~/.local/state/rex && print -r -- "$REX_SESH_CURRENT" > ~/.local/state/rex/last-session
+fi
+"$rex" do session.select session_id="$id" || { print "\nSession \"$label\" is ready; press a key."; read -sk1 }
