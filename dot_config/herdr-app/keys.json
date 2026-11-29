@@ -69,6 +69,7 @@
     "ctrl-a x": "pane.close"
   },
   "terminal": {
+    "cmd-a": "terminal.select_all",
     "cmd-c": "terminal.copy",
     "cmd-v": "terminal.paste",
     "ctrl-v": "terminal.paste_image",
