@@ -4,7 +4,7 @@
 rex.bind("ctrl+a>ctrl+a", "pane.send_key", { key = "ctrl+a" })
 rex.bind("ctrl+a>x", "pane.close")
 rex.bind("ctrl+a>c", "client.tab.new")
-rex.bind("ctrl+a>t", "track_then", { action = "session.switch" })
+rex.bind("ctrl+a>t", "session.switch")
 rex.bind("ctrl+a>v", "pane.split", { direction = "right" })
 rex.bind("ctrl+a>s", "pane.split", { direction = "down" })
 
@@ -454,53 +454,19 @@ for key, dir in pairs({ h = "left", j = "down", k = "up", l = "right" }) do
   rex.bind("ctrl+" .. key, "smart_focus", { direction = dir, key = "ctrl+" .. key })
 end
 
--- Recent session: Rex reports no session switches, so every switch made
--- through these bindings (and rex-sesh) records the session it leaves.
-local last_session_file = os.getenv("HOME") .. "/.local/state/rex/last-session"
-
-local function read_last_session()
-  local f = io.open(last_session_file)
-  if not f then
-    return nil
-  end
-  local id = f:read("*l")
-  f:close()
-  return id
-end
-
-local function remember_session(id)
-  local f = id and io.open(last_session_file, "w")
-  if f then
-    f:write(id, "\n")
-    f:close()
-  end
-end
-
-rex.action({
-  name = "track_then",
-  title = "Remember this session, then run an action",
-  args = { action = "string", args = "object?" },
-  run = function(ctx, args)
-    remember_session(ctx.session_id)
-    rex.client.queue(args.action, args.args or {})
-  end,
-})
-
+-- Recent session, like tmux's prefix+tab. sesh finds Rex through REX_BLOCK
+-- and the rex on PATH, which an action's environment lacks.
 rex.action({
   name = "session_last",
   title = "Go to Last Session",
   run = function(ctx, args)
-    local last = read_last_session()
-    if not last or last == ctx.session_id then
-      return
-    end
-    for _, s in ipairs(rex.call("session.list").sessions) do
-      if s.session_id == last then
-        remember_session(ctx.session_id)
-        rex.client.queue("session.select", { session_id = last })
-        return
-      end
-    end
+    rex.exec({
+      "/usr/bin/env",
+      "REX_BLOCK=" .. ctx.block_id,
+      "PATH=" .. rex_cli:match("(.*)/") .. ":/opt/homebrew/bin:/usr/bin:/bin",
+      "sesh",
+      "last",
+    })
   end,
 })
 rex.bind("ctrl+a>tab", "session_last")
@@ -530,7 +496,6 @@ rex.action({
       }).session_id
     end
     if home ~= ctx.session_id then
-      remember_session(ctx.session_id)
       rex.client.queue("session.select", { session_id = home })
     end
   end,
