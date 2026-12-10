@@ -1,7 +1,5 @@
 #!/bin/zsh
 # sesh picker for Rex, as tmux's prefix+f had it.
-# Sessions preview with rex capture -s: sesh 2.35.0's preview passes only a
-# block ID, which Rex finds only in the session it runs in.
 export PATH="$HOME/.fzf/bin:$REX_BIN_DIR:/opt/homebrew/bin:$PATH"
 export _ZO_DATA_DIR="${_ZO_DATA_DIR:-$HOME/data/.zoxide}"
 
@@ -14,7 +12,7 @@ export current_session current_block
 
 choice=$(sesh list --icons | fzf --no-sort --ansi --reverse --border-label ' sesh ' --prompt '⚡  ' \
   --pointer "▌" --marker "▌" --gutter " " --info inline-right --no-scrollbar \
-  --header '  ^a all ^t rex ^g configs ^x zoxide ^d rex kill ^f find' \
+  --header '  ^a all ^t rex ^g configs ^x zoxide ^d kill ^f find' \
   --color "bg+:#292e42,fg+:#c0caf5,hl:#ff9e64,hl+:#ff9e64,prompt:#bb9af7,pointer:#bb9af7" \
   --color "info:#565f89,header:#565f89,separator:#3b4261,gutter:-1,query:#c0caf5" \
   --bind 'tab:up,btab:down' \
@@ -23,9 +21,9 @@ choice=$(sesh list --icons | fzf --no-sort --ansi --reverse --border-label ' ses
   --bind 'ctrl-g:change-prompt(⚙️  )+reload(sesh list -c --icons)' \
   --bind 'ctrl-x:change-prompt(📁  )+reload(sesh list -z --icons)' \
   --bind 'ctrl-f:change-prompt(🔎  )+reload(fd -H -d 2 -t d -E .Trash . ~)' \
-  --bind 'ctrl-d:execute-silent(rex kill {2..})+change-prompt(⚡  )+reload(sesh list --icons)' \
+  --bind 'ctrl-d:execute-silent(sesh kill {2..})+change-prompt(⚡  )+reload(sesh list --icons)' \
   --preview-window 'right:55%' \
   --preview 'if [ {2..} = "$current_session" ]; then rex capture -b "$current_block" --format vt --trim
-    else rex capture -s {2..} --format vt --trim 2>/dev/null || sesh preview {}; fi') || exit 0
+    else sesh preview {}; fi') || exit 0
 
 sesh connect "$choice"

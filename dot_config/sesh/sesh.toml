@@ -7,9 +7,13 @@ cache = true
 git_dir_length = 2
 dir_length = 2
 
-sort_order = ["tmux", "zoxide", "config"]
+sort_order = ["running", "zoxide", "config"]
 
 [[session]]
 name = "Chezmoi"
 path = "~/.local/share/chezmoi/"
 startup_command = "nvim"
+
+# Off: asking every host over ssh makes the picker too slow to open.
+# [rex]
+# all_hosts = true

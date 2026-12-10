@@ -463,6 +463,7 @@ rex.action({
     rex.exec({
       "/usr/bin/env",
       "REX_BLOCK=" .. ctx.block_id,
+      "_ZO_DATA_DIR=" .. os.getenv("HOME") .. "/data/.zoxide",
       "PATH=" .. rex_cli:match("(.*)/") .. ":/opt/homebrew/bin:/usr/bin:/bin",
       "sesh",
       "last",
