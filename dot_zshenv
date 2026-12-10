@@ -75,7 +75,6 @@ then
   #   export TERMINAL=kitty
   #   export TERM=xterm-kitty
   # fi
-  export PATH="/opt/homebrew/opt/trash-cli/bin:$PATH"
   export BROWSER="open -a Zen"
 fi
 
