@@ -1,0 +1,4 @@
+# macOS /etc/zprofile runs path_helper after ~/.zshenv, which moves
+# /opt/homebrew/bin behind /usr/bin. Re-prepend it here.
+typeset -U path
+[ -d /opt/homebrew/bin ] && path=(/opt/homebrew/bin $path)
