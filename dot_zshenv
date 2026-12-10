@@ -9,7 +9,7 @@ export MANPAGER='nvim +Man!'
 [ -d /opt/homebrew/bin ] && export PATH=/opt/homebrew/bin:$PATH
 [ -f $HOME/.shell/aliases ] && source $HOME/.shell/aliases
 [ -f $HOME/.shell/funcs ] && source $HOME/.shell/funcs
-[ -f $HOME/.kiri/bin ] && export PATH=$PATH:$HOME/.kiri/bin
+[ -d $HOME/.kiri/bin ] && export PATH=$PATH:$HOME/.kiri/bin
 
 # K9s
 export K9S_CONFIG_DIR=~/.config/k9s/
