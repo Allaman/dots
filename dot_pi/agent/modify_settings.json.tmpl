@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Deep-merges pi-settings.json over the live file: managed keys win,
+# keys pi writes itself are kept, and pi's key order is preserved.
+# Output has no trailing newline, matching how pi writes the file.
+set -euo pipefail
+current=$(cat)
+merged=$(jq -s '.[0] * .[1]' <(printf '%s' "${current:-{\}}") - <<'EOF'
+{{ includeTemplate "pi-settings.json" . }}
+EOF
+)
+printf '%s' "$merged"

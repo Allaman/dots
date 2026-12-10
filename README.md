@@ -35,6 +35,30 @@ Karabiner is an exception for several reasons:
 
 To solve this special case `.chezmoiscripts/run_once_link-karabiner.sh.tmpl` creates the symlink on macOS systems and `.config/karabiner` is in `.chezmoiignore`.
 
+## Coding Agents (Claude Code, pi)
+
+Everything is applied with `chezmoi apply`. Never install skills, plugins or packages by hand.
+
+| What | Where | Notes |
+|---|---|---|
+| Global instructions | `.chezmoitemplates/agents.md` | Rendered to `~/.claude/CLAUDE.md` and `~/.pi/agent/AGENTS.md` |
+| Own skill | `dot_agents/skills/<name>/SKILL.md` | Lands in `~/.agents/skills` |
+| Third-party skill | `.chezmoiexternal.toml` | Copy the `terraform-skill` entry; follows latest, refreshed weekly |
+| Claude settings | `.chezmoitemplates/claude-settings.json` | Merged into `~/.claude/settings.json` |
+| Claude plugin | `claude-settings.json`: `extraKnownMarketplaces` + `enabledPlugins` | Installed when the list changes |
+| pi settings / package | `.chezmoitemplates/pi-settings.json` (`packages`) | pi installs on start |
+| pi providers / models | `dot_pi/agent/models.json` | Plain file; local endpoints, keys are placeholders |
+| pi extension / theme | `dot_pi/agent/extensions/`, `dot_pi/agent/themes/` | Plain files |
+
+How it works:
+
+- pi reads `~/.agents/skills` natively. For Claude, `run_after_link-claude-skills.sh` symlinks each skill into `~/.claude/skills` and removes dangling links.
+- `modify_settings.json.tmpl` deep-merges the managed JSON over the live file with `jq`. Managed keys win; keys the tools write themselves (changelog versions etc.) stay local and never reach this repo.
+- Removing a key or plugin from the managed JSON does not remove it from the live file. Delete it there too (or `claude plugin uninstall` / `pi remove`).
+- `run_onchange_after_agent-plugins.sh.tmpl` installs Claude plugins, only when the plugin list changes.
+- Updating is manual: run `agents-update` (`dot_shell/funcs`). It updates Claude plugins, pi packages and third-party skills.
+- `~/.claude/skills/synced` is managed by Claude Code (claude.ai account skills). Leave it alone.
+
 ## Keyboad Layout
 
 The German nodeadkeys Keyboard must be copied to `/Library/Keyboard\ Layouts/` as well.

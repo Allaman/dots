@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Deep-merges claude-settings.json over the live file: managed keys win,
+# keys Claude writes itself are kept, and Claude's key order is preserved.
+set -euo pipefail
+current=$(cat)
+jq -s '.[0] * .[1]' <(printf '%s' "${current:-{\}}") - <<'EOF'
+{{ includeTemplate "claude-settings.json" . }}
+EOF

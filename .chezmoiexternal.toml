@@ -1,0 +1,7 @@
+[".agents/skills/terraform-skill"]
+type = "archive"
+url = "https://github.com/antonbabenko/terraform-skill/archive/HEAD.tar.gz"
+exact = true
+stripComponents = 3
+include = ["*/skills/terraform-skill/**"]
+refreshPeriod = "168h"

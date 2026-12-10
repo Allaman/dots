@@ -1,0 +1,76 @@
+{
+  "providers": {
+    "halogen": {
+      "baseUrl": "http://fwd:8731/v1",
+      "api": "openai-completions",
+      "apiKey": "unused",
+      "models": [
+        {
+          "id": "halogen-qwen3.8-flash-next",
+          "name": "Halogen Qwen3.8 Flash Next",
+          "reasoning": true,
+          "thinkingLevelMap": { "off": "none" }
+        }
+      ]
+    },
+    "gufo": {
+      "baseUrl": "http://fwd:8000/v1",
+      "api": "openai-completions",
+      "apiKey": "unused",
+      "models": [
+        {
+          "id": "Qwen3.8 Flash Next",
+          "name": "Gufo Qwen3.8 Flash Next",
+          "reasoning": true,
+          "thinkingLevelMap": { "off": "none" }
+        },
+        {
+          "id": "nemochonk-nano-95b-a7b-q4",
+          "name": "Nemochonk Nano 95b A7B",
+          "input": ["text", "image"],
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "off": "low",
+            "minimal": "low",
+            "low": "low",
+            "medium": "high",
+            "high": "high",
+            "xhigh": "max",
+            "max": "max"
+          },
+          "contextWindow": 1048576,
+          "maxTokens": 262144,
+          "compat": {
+            "supportsStrictMode": true,
+            "thinkingFormat": "openai",
+            "supportsStore": false,
+            "supportsReasoningEffort": true
+          }
+        },
+        {
+          "id": "Qwen4-35B-A3B",
+          "name": "Qwen4-35B-A3B",
+          "input": ["text", "image"],
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "off": "none",
+            "minimal": null,
+            "low": "low",
+            "medium": null,
+            "high": "high",
+            "xhigh": "xhigh",
+            "max": null
+          },
+          "contextWindow": 1000000,
+          "maxTokens": 262144,
+          "compat": {
+            "supportsStrictMode": true,
+            "thinkingFormat": "qwen",
+            "supportsStore": false,
+            "supportsReasoningEffort": true
+          }
+        }
+      ]
+    }
+  }
+}

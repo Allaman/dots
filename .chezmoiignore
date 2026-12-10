@@ -15,7 +15,7 @@ styles
 # Not in use in favour of ghostty
 .wezterm.lua
 # Not in use in favour of ghostty
-.config/kitty
+# .config/kitty
 # managed via symlink
 .config/karabiner/karabiner.json
 .lazy-lock.json
