@@ -26,6 +26,7 @@ rex.bind("ctrl+a>shift+,", "pane.move", { direction = "up" })
 rex.bind("cmd+p", "client.tab.previous")
 rex.bind("cmd+n", "client.tab.next")
 rex.bind("cmd+enter", "client.quick_terminal.toggle")
+rex.bind("cmd+0", "client.sidebar.activity.toggle")
 rex.bind("ctrl+a>r", "client.config.reload")
 
 -- sesh: pick a session or zoxide directory in a floating pane
