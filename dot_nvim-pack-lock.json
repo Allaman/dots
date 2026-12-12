@@ -27,7 +27,7 @@
       "src": "https://github.com/Bekaboo/dropbar.nvim"
     },
     "emoji.nvim": {
-      "rev": "b3307bbf1e4bf4eb940e44f5546222f6fddd3706",
+      "rev": "c31818ec80fb9965289ef08c8ba91e3531ebe084",
       "src": "https://github.com/Allaman/emoji.nvim"
     },
     "friendly-snippets": {
@@ -116,7 +116,7 @@
       "src": "https://github.com/rest-nvim/rest.nvim"
     },
     "snacks.nvim": {
-      "rev": "e620d0144be6c3fba16026e94a98d4a56d56f1d1",
+      "rev": "c3c86b1f7bd0b5da81f04d6a36b137ae50f2f44e",
       "src": "https://github.com/folke/snacks.nvim"
     },
     "substitute.nvim": {
