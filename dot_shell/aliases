@@ -132,6 +132,8 @@ alias \
   ledger-show-accounts='hledger -f $LEDGER_DIR/all.ledger accounts' \
   ledger-show-stats='hledger -f $LEDGER_DIR/all.ledger stats'
 
+alias pi='PI_OTLP_ENABLE=1 OTEL_METRICS_EXPORTER=otlp OTEL_METRICS_EXPORTER=otlp OTEL_EXPORTER_OTLP_ENDPOINT=http://unraid:9090/api/v1/otlp/v1/metrics pi'
+
 # Useful
 alias yt='mpv --vo=gpu --hwdec=vaapi --script-opts=ytdl_hook-ytdl_path=$HOME/.local/bin/yt-dlp'
 alias filediff='grep -v -F -x -f' # file1 file2 shows what is in 2 but not 1

@@ -471,3 +471,12 @@ cdwt() {
   local target=$(git worktree list | fzf --height=40% | awk '{print $1}')
   [ -n "$target" ] && cd "$target"
 }
+
+# update Claude plugins, pi packages and third-party agent skills
+agents-update() {
+  jq -r '.enabledPlugins // {} | to_entries[] | select(.value) | .key' ~/.claude/settings.json |
+    while read -r plugin; do claude plugin update "$plugin"; done
+  command pi update --extensions
+  # the download progress bar leaves the terminal in raw mode (chezmoi 2.75)
+  chezmoi apply --progress=false --refresh-externals ~/.agents/skills
+}

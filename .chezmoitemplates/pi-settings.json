@@ -1,0 +1,16 @@
+{
+  "defaultProvider": "gufo",
+  "defaultModel": "Qwen4-35B-A3B",
+  "packages": [
+    "npm:pi-web-access",
+    "https://github.com/ayghri/i-have-adhd",
+    "npm:@mobrienv/pi-otlp",
+    {
+      "source": "git:github.com/mattpocock/skills",
+      "skills": [
+        "skills/engineering/**",
+        "skills/productivity/**"
+      ]
+    }
+  ]
+}

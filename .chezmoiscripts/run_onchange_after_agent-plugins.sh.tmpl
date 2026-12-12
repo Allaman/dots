@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Reruns only when the plugin list in claude-settings.json changes.
+# pi installs missing packages from settings.json itself on startup.
+# Updates are manual: `agents-update` (dot_shell/funcs).
+set -euo pipefail
+{{ $settings := includeTemplate "claude-settings.json" . | fromJson }}
+{{- range $name, $marketplace := $settings.extraKnownMarketplaces }}
+claude plugin marketplace add {{ $marketplace.source.repo | quote }} >/dev/null
+{{- end }}
+{{- range $plugin, $enabled := $settings.enabledPlugins }}
+{{- if $enabled }}
+claude plugin install {{ $plugin | quote }} >/dev/null
+{{- end }}
+{{- end }}
