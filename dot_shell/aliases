@@ -54,7 +54,7 @@ alias \
   gcm='git_switch_default' \
   gcmp='git_switch_default && git pull' \
   gcn='git switch -c' \
-  gt='gitui' \
+  gt='lazygit' \
   lg='lazygit' \
   del-all-branches-but-current='git branch | grep -v "$(git branch --show-current)" | xargs git branch -D'
 
