@@ -12,9 +12,9 @@ styles
 # Not in use in favour of jurplel/InstantSpaceSwitcher [macOS]
 .yabairc
 .config/sketchybar
-# Not in use in favour of ghostty
+# Not in use
 .wezterm.lua
-# Not in use in favour of ghostty
+# Not in use
 .config/kitty
 # managed via symlink
 .config/karabiner/karabiner.json
