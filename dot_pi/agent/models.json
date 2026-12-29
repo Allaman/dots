@@ -23,50 +23,18 @@
           "input": ["text", "image"]
         },
         {
-          "id": "nemochonk-nano-95b-a7b-q4",
-          "name": "Nemochonk Nano 95b A7B",
-          "input": ["text", "image"],
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "off": "low",
-            "minimal": "low",
-            "low": "low",
-            "medium": "high",
-            "high": "high",
-            "xhigh": "max",
-            "max": "max"
-          },
-          "contextWindow": 1048576,
-          "maxTokens": 262144,
-          "compat": {
-            "supportsStrictMode": true,
-            "thinkingFormat": "openai",
-            "supportsStore": false,
-            "supportsReasoningEffort": true
-          }
+          "id": "muse-glimmer-1.5-30B-q8",
+          "contextWindow": 75000,
+          "input": ["text", "image"]
         },
         {
-          "id": "Qwen4-35B-A3B",
-          "name": "Qwen4-35B-A3B",
-          "input": ["text", "image"],
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "off": "none",
-            "minimal": null,
-            "low": "low",
-            "medium": null,
-            "high": "high",
-            "xhigh": "xhigh",
-            "max": null
-          },
-          "contextWindow": 1000000,
-          "maxTokens": 262144,
-          "compat": {
-            "supportsStrictMode": true,
-            "thinkingFormat": "qwen",
-            "supportsStore": false,
-            "supportsReasoningEffort": true
-          }
+          "id": "deepseek-v4-0731-flash-q2",
+          "contextWindow": 75000
+        },
+        {
+          "id": "halogen-qwen3.8-flash-next",
+          "contextWindow": 262144,
+          "input": ["text", "image"]
         }
       ]
     }

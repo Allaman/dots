@@ -69,6 +69,14 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 - Use idiomatic expressions (depending on the language you are working on).
 - Add comments only for hard to understand special cases, don't just replicate the code in your comments
 
+## 6. Git commit style
+
+- only commit when explicitly asked
+- do not add coauthor or assisted by or anything related to agentic coding or LLMs
+- follow conventional commits
+- one line per commit unless explicitly said otherwise
+- check the git history for patterns
+
 ## What is not allowed
 
 - do not run `terraform plan` and `terraform apply`.
