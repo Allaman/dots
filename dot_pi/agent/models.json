@@ -1,28 +1,26 @@
 {
+  "$schema": "https://pi.dev/schemas/models.schema.json",
   "providers": {
-    "halogen": {
-      "baseUrl": "http://fwd:8731/v1",
+    "llama-swap": {
+      "baseUrl": "http://fwd:8080/v1",
       "api": "openai-completions",
-      "apiKey": "unused",
+      "apiKey": "none",
+      "compat": {
+        "supportsDeveloperRole": false,
+        "supportsReasoningEffort": false
+      },
       "models": [
         {
-          "id": "halogen-qwen3.8-flash-next",
-          "name": "Halogen Qwen3.8 Flash Next",
+          "id": "qwen4-35b-a3b-uncensored-q5",
+          "contextWindow": 131072,
           "reasoning": true,
-          "thinkingLevelMap": { "off": "none" }
-        }
-      ]
-    },
-    "gufo": {
-      "baseUrl": "http://fwd:8000/v1",
-      "api": "openai-completions",
-      "apiKey": "unused",
-      "models": [
+          "input": ["text", "image"],
+          "compat": { "thinkingFormat": "qwen-chat-template" }
+        },
         {
-          "id": "Qwen3.8 Flash Next",
-          "name": "Gufo Qwen3.8 Flash Next",
-          "reasoning": true,
-          "thinkingLevelMap": { "off": "none" }
+          "id": "qwen3.8-27B-uncensored-q4",
+          "contextWindow": 102400,
+          "input": ["text", "image"]
         },
         {
           "id": "nemochonk-nano-95b-a7b-q4",
