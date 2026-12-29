@@ -9,6 +9,10 @@ dir_length = 2
 
 sort_order = ["running", "zoxide", "config", "repos"]
 
+# Rank with zoxide, which learns every shell cd/z and is synced via Syncthing.
+[frecency]
+list_command = "zoxide query --list --score"
+
 [[session]]
 name = "Chezmoi"
 path = "~/.local/share/chezmoi/"
