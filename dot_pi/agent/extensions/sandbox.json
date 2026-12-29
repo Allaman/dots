@@ -16,26 +16,25 @@
     "deniedDomains": []
   },
   "filesystem": {
-    "allowWrite": [
-      ".",
-      "/tmp",
-      "~/.pi"
-    ],
+    "allowWrite": [".", "/tmp", "/private/tmp", "~/.pi"],
     "denyRead": [
       "~/.ssh",
       "~/.aws",
       "~/.gnupg",
-      "~/.secrets",
+      "~/.secrets/atuin",
+      "~/.secrets/gh",
+      "~/.secrets/gopass",
+      "~/.secrets/rclone",
+      "~/.secrets/restic",
+      "~/.secrets/age_chezmoi_key",
+      "~/.secrets/age_gopass_key_to_be_deleted",
+      "~/.secrets/age_gopass_passphrase",
+      "~/.secrets/b2-mijope.sh",
+      "~/.secrets/Michael_Peter.gpg",
       "~/.kube",
       "note.md",
       "*token*"
     ],
-    "denyWrite": [
-      ".env",
-      ".env.*",
-      "*.pem",
-      "*.key",
-      "note.md"
-    ]
+    "denyWrite": [".env", ".env.*", "*.pem", "*.key", "note.md"]
   }
 }
