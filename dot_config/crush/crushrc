@@ -1,0 +1,18 @@
+provider add llamacpp --type llamacpp --name FWD --base-url "http://fwd:8080/"
+
+# same models as gufo in ~/.pi/agent/models.json
+provider add gufo --type completions --name Gufo --base-url "http://fwd:8000/v1" --discover-models false
+
+model add "gufo/Qwen3.8 Flash Next" --name "Gufo Qwen3.8 Flash Next" --thinking toggleable
+
+model add gufo/Qwen4-35B-A3B --name "Qwen4-35B-A3B" \
+  --context-window 1000000 --default-max-tokens 262144 \
+  --supports-images true --thinking toggleable \
+  --reasoning-level low --reasoning-level high
+
+model add "gufo/nemochonk-nano-95b-a7b-q4" --name "nemochonk-nano-95b-a7b-q4" \
+  --context-window 1000000 --default-max-tokens 262144 \
+  --supports-images true
+
+# Default list also includes ~/.claude/skills (duplicates + Claude-only account skills)
+option global-skill-path ~/.agents/skills
