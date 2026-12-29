@@ -1,51 +1,40 @@
 {
+  "$schema": "https://pi.dev/schemas/models.schema.json",
   "providers": {
-    "halogen": {
-      "baseUrl": "http://fwd:8731/v1",
+    "llama-swap": {
+      "baseUrl": "http://fwd:8080/v1",
       "api": "openai-completions",
-      "apiKey": "unused",
+      "apiKey": "none",
+      "compat": {
+        "supportsDeveloperRole": false,
+        "supportsReasoningEffort": false
+      },
       "models": [
         {
-          "id": "halogen-qwen3.8-flash-next",
-          "name": "Halogen Qwen3.8 Flash Next",
+          "id": "qwen4-35b-a3b-uncensored-q5",
+          "contextWindow": 131072,
           "reasoning": true,
-          "thinkingLevelMap": { "off": "none" }
-        }
-      ]
-    },
-    "gufo": {
-      "baseUrl": "http://fwd:8000/v1",
-      "api": "openai-completions",
-      "apiKey": "unused",
-      "models": [
-        {
-          "id": "Qwen3.8 Flash Next",
-          "name": "Gufo Qwen3.8 Flash Next",
-          "reasoning": true,
-          "thinkingLevelMap": { "off": "none" }
+          "input": ["text", "image"],
+          "compat": { "thinkingFormat": "qwen-chat-template" }
         },
         {
-          "id": "Qwen4-35B-A3B",
-          "name": "Qwen4-35B-A3B",
-          "input": ["text", "image"],
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "off": "none",
-            "minimal": null,
-            "low": "low",
-            "medium": null,
-            "high": "high",
-            "xhigh": "xhigh",
-            "max": null
-          },
-          "contextWindow": 1000000,
-          "maxTokens": 262144,
-          "compat": {
-            "supportsStrictMode": true,
-            "thinkingFormat": "qwen",
-            "supportsStore": false,
-            "supportsReasoningEffort": true
-          }
+          "id": "qwen3.8-27B-uncensored-q4",
+          "contextWindow": 102400,
+          "input": ["text", "image"]
+        },
+        {
+          "id": "muse-glimmer-1.5-30B-q8",
+          "contextWindow": 75000,
+          "input": ["text", "image"]
+        },
+        {
+          "id": "deepseek-v4-0731-flash-q2",
+          "contextWindow": 75000
+        },
+        {
+          "id": "halogen-qwen3.8-flash-next",
+          "contextWindow": 262144,
+          "input": ["text", "image"]
         }
       ]
     }
