@@ -155,7 +155,7 @@ end
 local fingers_patterns = {
   "%a[%w+.-]*://[^%s<>\"'`(){}%[%]]+", -- URL
   "[%w._-]+@[%w.-]+:[%w./-]+", -- git@host:repo
-  "[~%.]*/[%w._/@+%%-]+", -- absolute, ~ and ./ paths
+  "[~%.]*/[%w._/@+~%%-]+", -- absolute, ~ and ./ paths
   "[%w_.%%-]+/[%w_./%%-]*%.%w+", -- relative path with an extension
   "%x%x%x%x%x%x%x%x%-%x%x%x%x%-%x%x%x%x%-%x%x%x%x%-%x%x%x%x%x%x%x%x%x%x%x%x", -- UUID
   "%f[%w][0-9a-f]+%f[%W]", -- git hash
@@ -192,6 +192,17 @@ local function line_matches(text)
       elseif p == 7 then
         for octet in m:gmatch("%d+") do
           ok = ok and #octet <= 3
+        end
+      end
+      if p == 3 then
+        -- Folder names with spaces (Application Support, Mobile Documents): continue past a
+        -- space or "\ " when the next word is capitalized and the path goes on after it.
+        while true do
+          local more = text:match("^\\? %u[%w._@+~%%-]*/[%w._/@+~%%-]*", e + 1)
+          if not more then
+            break
+          end
+          e = e + #more
         end
       end
       if p == 3 or p == 4 or p == 7 then
