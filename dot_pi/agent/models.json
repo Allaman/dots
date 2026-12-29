@@ -12,24 +12,38 @@
       "models": [
         {
           "id": "qwen4-35b-a3b-uncensored-q5",
-          "contextWindow": 131072,
+          "contextWindow": 1048576,
           "reasoning": true,
           "input": ["text", "image"],
           "compat": { "thinkingFormat": "qwen-chat-template" }
         },
         {
           "id": "qwen3.8-27B-uncensored-q4",
-          "contextWindow": 102400,
+          "contextWindow": 204800,
           "input": ["text", "image"]
         },
         {
           "id": "muse-glimmer-1.5-30B-q8",
-          "contextWindow": 75000,
+          "contextWindow": 150000,
+          "input": ["text", "image"]
+        },
+        {
+          "id": "gemma-4-31B-q4",
+          "contextWindow": 131072,
           "input": ["text", "image"]
         },
         {
           "id": "deepseek-v4-0731-flash-q2",
-          "contextWindow": 75000
+          "contextWindow": 150000
+        },
+        {
+          "id": "gufo-qwen4-35b-a3b-q8",
+          "contextWindow": 1048576,
+          "input": ["text", "image"]
+        },
+        {
+          "id": "gufo-qwen3.8-flash-next-q4",
+          "contextWindow": 262144
         },
         {
           "id": "halogen-qwen3.8-flash-next",
