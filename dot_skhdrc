@@ -1,7 +1,7 @@
 # A list of all built-in modifier and literal keywords can
 # be found at https://github.com/koekeishiya/skhd/issues/1
 
-cmd - return : open -na /Applications/Ghostty.app -n --args --window-height=25 --window-width=100 --working-directory="$HOME"
+# cmd - return : open -na /Applications/Ghostty.app -n --args --window-height=25 --window-width=100 --working-directory="$HOME"
 # cmd - return : /Applications/kitty.app/Contents/MacOS/kitty -d ~
 # cmd - return : /Applications/Alacritty.app/Contents/MacOS/alacritty
 # cmd - return : /Applications/WezTerm.app/Contents/MacOS/wezterm

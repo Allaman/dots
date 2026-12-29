@@ -7,7 +7,11 @@ cache = true
 git_dir_length = 2
 dir_length = 2
 
-sort_order = ["running", "zoxide", "config"]
+sort_order = ["running", "zoxide", "config", "repos"]
+
+# Rank with zoxide, which learns every shell cd/z and is synced via Syncthing.
+[frecency]
+list_command = "zoxide query --list --score"
 
 [[session]]
 name = "Chezmoi"
@@ -17,3 +21,12 @@ startup_command = "nvim"
 # Off: asking every host over ssh makes the picker too slow to open.
 # [rex]
 # all_hosts = true
+
+# Git repos zoxide hasn't learned yet, named after their folder (parent/folder when two share it).
+[[source]]
+name = "repos"
+list_command = '''fd -HI -t d -d 6 -E node_modules '^\.git$' ~/workspace ~/kunden | sed 's|/\.git/*$||' | grep -vxFf <(zoxide query -l) | jq -R . | jq -s 'map({path: ., base: (split("/") | last), two: (split("/") | .[-2:] | join("/"))}) | group_by(.base) | map(if length > 1 then map({name: .two, path}) else map({name: .base, path}) end) | add // []''''
+
+[icons.repos]
+icon = ""
+color = "yellow"

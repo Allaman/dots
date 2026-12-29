@@ -14,20 +14,16 @@
       "src": "https://github.com/saghen/blink.compat",
       "version": "2.0.0 - 3.0.0"
     },
-    "bufferline.nvim": {
-      "rev": "655133c3b4c3e5e05ec549b9f8cc2894ac6f51b3",
-      "src": "https://github.com/akinsho/bufferline.nvim"
-    },
     "conform.nvim": {
-      "rev": "a4938f667f36de219b97becb363c6d2296150ef2",
+      "rev": "d016443b1275c990cb7b278777e1129ee403191f",
       "src": "https://github.com/stevearc/conform.nvim"
     },
     "dropbar.nvim": {
-      "rev": "3b82a6fe9a3b600c7f897df90a562ff44f58f4f5",
+      "rev": "72807fded05b0222c8cf583802c8cf1e128e1e60",
       "src": "https://github.com/Bekaboo/dropbar.nvim"
     },
     "emoji.nvim": {
-      "rev": "b3307bbf1e4bf4eb940e44f5546222f6fddd3706",
+      "rev": "9a7b748db5c7531a52eb975bcedcc00e66ec6370",
       "src": "https://github.com/Allaman/emoji.nvim"
     },
     "friendly-snippets": {
@@ -35,15 +31,15 @@
       "src": "https://github.com/rafamadriz/friendly-snippets"
     },
     "gitsigns.nvim": {
-      "rev": "18afa45c4ca6dc8aaf6dacaca7559fc5c290cb48",
+      "rev": "2f3c87732513b4a849e87936b9d077288167f94b",
       "src": "https://github.com/lewis6991/gitsigns.nvim"
     },
     "grug-far.nvim": {
-      "rev": "91b7e58b6ffc6ddad5acb7a7c1df21257724449e",
+      "rev": "2ae674a4e8decb5f5eee099d573fa551e8761f6b",
       "src": "https://github.com/MagicDuck/grug-far.nvim"
     },
     "lazydev.nvim": {
-      "rev": "ff2cbcba459b637ec3fd165a2be59b7bbaeedf0d",
+      "rev": "0583847fc59842925555f133113fe920dbce07c8",
       "src": "https://github.com/folke/lazydev.nvim"
     },
     "lazygit.nvim": {
@@ -55,7 +51,7 @@
       "src": "https://github.com/nvim-lualine/lualine.nvim"
     },
     "markdown-plus.nvim": {
-      "rev": "adc748e32a0be1267e04e8dd5377079cb866bb71",
+      "rev": "133599e39a6e9ea4d6d26ca94c0e73bc1d64c4e8",
       "src": "https://github.com/yousefhadder/markdown-plus.nvim"
     },
     "mini.ai": {
@@ -79,19 +75,27 @@
       "src": "https://github.com/nvim-mini/mini.hipatterns"
     },
     "mini.icons": {
-      "rev": "5d58117d176c133f4cb5585ec8cb3450881c89a0",
+      "rev": "a1cd71362cf7dbb60dd9cdcfbd3cda9665b2b4a4",
       "src": "https://github.com/nvim-mini/mini.icons"
     },
     "mini.surround": {
       "rev": "77f376bdebb3440ad13bc40b48062b29bccb7577",
       "src": "https://github.com/nvim-mini/mini.surround"
     },
+    "mini.tabline": {
+      "rev": "49575f2d8059361d4560ed8c2a3d25379caa611f",
+      "src": "https://github.com/nvim-mini/mini.tabline"
+    },
+    "neogit": {
+      "rev": "cb3e8f74556f816341d5f4525aad596d228d52bd",
+      "src": "https://github.com/NeogitOrg/neogit"
+    },
     "nvim-lint": {
-      "rev": "6bf29b9dbdad60b38b489b23309c22ba6d4c915a",
+      "rev": "232133d6aac0863e839abd81260c37da4c03f051",
       "src": "https://github.com/mfussenegger/nvim-lint"
     },
     "nvim-treesitter": {
-      "rev": "a7250f678e38943f12cd72c6d962ad564626c0aa",
+      "rev": "1285aae97d646781e5993b751d30ec546a27da9a",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter",
       "version": "'main'"
     },
@@ -100,7 +104,7 @@
       "src": "https://github.com/RRethy/nvim-treesitter-endwise"
     },
     "outline.nvim": {
-      "rev": "6f95d46ff1d128fd4e6ec77f660caec6ad40a122",
+      "rev": "3d99c3b371f2f833d9a46a312b78408e1edeb0c1",
       "src": "https://github.com/hedyhli/outline.nvim"
     },
     "plenary.nvim": {
@@ -108,7 +112,7 @@
       "src": "https://github.com/nvim-lua/plenary.nvim"
     },
     "quicker.nvim": {
-      "rev": "1f2d24cba52d2cd6ab48a99a8a62df7e67a9cb69",
+      "rev": "20aec20f2685cc7df04966f51b9d47f6ed5a98a2",
       "src": "https://github.com/stevearc/quicker.nvim"
     },
     "rest.nvim": {
@@ -116,7 +120,7 @@
       "src": "https://github.com/rest-nvim/rest.nvim"
     },
     "snacks.nvim": {
-      "rev": "e620d0144be6c3fba16026e94a98d4a56d56f1d1",
+      "rev": "f0b53692ffae53647b2cfd2627e8d9254994fa04",
       "src": "https://github.com/folke/snacks.nvim"
     },
     "substitute.nvim": {
@@ -128,7 +132,7 @@
       "src": "https://github.com/rachartier/tiny-inline-diagnostic.nvim"
     },
     "yazi.nvim": {
-      "rev": "d8bd4cc258fdbe2bad71a383d390a96c80ecb628",
+      "rev": "7620812e4f5e0b6430ad790dffaba87d6997a3ed",
       "src": "https://github.com/mikavilpas/yazi.nvim",
       "version": ">=0.0.0"
     }

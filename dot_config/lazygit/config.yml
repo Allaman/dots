@@ -20,6 +20,9 @@ git:
   disableForcePushing: true
   log:
     showGraph: never
+update:
+  method: never
+  days: 0
 os:
   # Command for editing a file. Should contain "{{filename}}".
   edit: "nvim {{filename}}"
@@ -30,3 +33,9 @@ os:
   readFromClipboardCmd: cpaste
 notARepository: quit
 promptToReturnFromSubprocess: false
+keybinding:
+  universal:
+    nextTab: L
+    prevTab: H
+    scrollLeft: "["
+    scrollRight: "]"

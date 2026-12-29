@@ -12,15 +12,14 @@ export current_session current_block
 
 choice=$(sesh list --icons | fzf --no-sort --ansi --reverse --border-label ' sesh ' --prompt '⚡  ' \
   --pointer "▌" --marker "▌" --gutter " " --info inline-right --no-scrollbar \
-  --header '  ^a all ^t rex ^g configs ^x zoxide ^d kill ^f find' \
+  --header '  ^a all ^t rex ^x zoxide ^r repos ^d kill ^p preview' \
   --color "bg+:#292e42,fg+:#c0caf5,hl:#ff9e64,hl+:#ff9e64,prompt:#bb9af7,pointer:#bb9af7" \
   --color "info:#565f89,header:#565f89,separator:#3b4261,gutter:-1,query:#c0caf5" \
-  --bind 'tab:up,btab:down' \
+  --bind 'tab:up,btab:down,ctrl-p:toggle-preview' \
   --bind 'ctrl-a:change-prompt(⚡  )+reload(sesh list --icons)' \
   --bind 'ctrl-t:change-prompt(🪟  )+reload(sesh list -t --icons)' \
-  --bind 'ctrl-g:change-prompt(⚙️  )+reload(sesh list -c --icons)' \
   --bind 'ctrl-x:change-prompt(📁  )+reload(sesh list -z --icons)' \
-  --bind 'ctrl-f:change-prompt(🔎  )+reload(fd -H -d 2 -t d -E .Trash . ~)' \
+  --bind 'ctrl-r:change-prompt(  )+reload(sesh list --source repos --icons)' \
   --bind 'ctrl-d:execute-silent(sesh kill {2..})+change-prompt(⚡  )+reload(sesh list --icons)' \
   --preview-window 'right:55%' \
   --preview 'if [ {2..} = "$current_session" ]; then rex capture -b "$current_block" --format vt --trim
