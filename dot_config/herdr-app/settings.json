@@ -6,5 +6,11 @@
   "minimum_contrast": 1,
   "theme": "tokyo-night",
   "font": "MonoLisaCode",
-  "ui_font": "MonoLisaText"
+  "ui_font": "MonoLisaText",
+  "layouts": {
+    "main": {
+      "helpers": "show"
+    }
+  },
+  "telemetry": false
 }
